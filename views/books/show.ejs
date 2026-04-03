@@ -1,0 +1,88 @@
+<%- include('../partials/header', { page: 'list' }) %>
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/books">Library</a></li>
+        <li class="breadcrumb-item active"><%= book.title %></li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center gap-3">
+      <div class="hero-icon"><i class="bi bi-book"></i></div>
+      <div>
+        <h1><%= book.title %></h1>
+        <p>by <%= book.author %> &nbsp;·&nbsp; <span class="badge-genre"><%= book.genre %></span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="form-card">
+
+        <p class="form-section-title"><i class="bi bi-info-circle me-1"></i>Book Details</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="detail-block">
+              <div class="detail-label">Title</div>
+              <div class="detail-value" style="font-family:'DM Serif Display',serif"><%= book.title %></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="detail-block">
+              <div class="detail-label">Author</div>
+              <div class="detail-value"><%= book.author %></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="detail-block">
+              <div class="detail-label">Genre</div>
+              <div class="detail-value"><span class="badge-genre"><%= book.genre %></span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="detail-block">
+              <div class="detail-label">Published Year</div>
+              <div class="detail-value"><%= book.publishedYear %></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="detail-block">
+              <div class="detail-label">Date Added</div>
+              <div class="detail-value" style="font-size:.85rem"><%= book.addedAt.toDateString() %></div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="detail-block">
+              <div class="detail-label">ISBN</div>
+              <div class="detail-value" style="font-family:monospace;letter-spacing:.05em"><%= book.isbn %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="/books/<%= book._id %>/edit" class="btn btn-primary">
+            <i class="bi bi-pencil me-2"></i>Edit Book
+          </a>
+          <form action="/books/<%= book._id %>?_method=DELETE" method="POST"
+                onsubmit="return confirm('Delete this book permanently?')">
+            <button class="btn btn-outline-danger">
+              <i class="bi bi-trash me-2"></i>Delete
+            </button>
+          </form>
+          <a href="/books" class="btn btn-outline-secondary ms-auto">
+            <i class="bi bi-arrow-left me-1"></i>Back to Library
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

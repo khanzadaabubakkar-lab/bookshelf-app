@@ -1,0 +1,89 @@
+<%- include('../partials/header', { page: 'add' }) %>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3">
+      <div class="hero-icon"><i class="bi bi-plus-circle"></i></div>
+      <div>
+        <h1>Add New Book</h1>
+        <p>Fill in the details below to add a book to your library.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <% if (locals.errors && errors.length > 0) { %>
+        <div class="alert alert-danger mb-4">
+          <i class="bi bi-exclamation-triangle me-2"></i><strong>Please fix the following:</strong>
+          <ul class="mb-0 mt-2">
+            <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <div class="form-card">
+        <p class="form-section-title"><i class="bi bi-info-circle me-1"></i>Book Information</p>
+
+        <form action="/books" method="POST" novalidate>
+
+          <div class="mb-3">
+            <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
+            <input type="text" id="title" name="title" class="form-control"
+                   placeholder="e.g. The Great Gatsby"
+                   value="<%= locals.formData ? formData.title : '' %>" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="author">Author <span class="text-danger">*</span></label>
+            <input type="text" id="author" name="author" class="form-control"
+                   placeholder="e.g. F. Scott Fitzgerald"
+                   value="<%= locals.formData ? formData.author : '' %>" required />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label" for="genre">Genre <span class="text-danger">*</span></label>
+              <select id="genre" name="genre" class="form-select" required>
+                <option value="" disabled selected>Select a genre…</option>
+                <% ['Fiction','Non-Fiction','Science','History','Biography','Fantasy','Mystery','Romance','Thriller','Self-Help','Other'].forEach(g => { %>
+                  <option value="<%= g %>"
+                    <%= (locals.formData && formData.genre === g) ? 'selected' : '' %>
+                  ><%= g %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="publishedYear">Published Year <span class="text-danger">*</span></label>
+              <input type="number" id="publishedYear" name="publishedYear" class="form-control"
+                     placeholder="e.g. 1925" min="1000" max="<%= new Date().getFullYear() %>"
+                     value="<%= locals.formData ? formData.publishedYear : '' %>" required />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="isbn">ISBN <span class="text-danger">*</span></label>
+            <input type="text" id="isbn" name="isbn" class="form-control"
+                   placeholder="e.g. 978-3-16-148410-0"
+                   value="<%= locals.formData ? formData.isbn : '' %>" required />
+            <div class="form-text">Must be unique across all books.</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check2-circle me-2"></i>Save Book
+            </button>
+            <a href="/books" class="btn btn-outline-secondary px-4">Cancel</a>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

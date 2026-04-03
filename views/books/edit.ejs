@@ -1,0 +1,79 @@
+<%- include('../partials/header', { page: 'list' }) %>
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/books">Library</a></li>
+        <li class="breadcrumb-item"><a href="/books/<%= book._id %>"><%= book.title %></a></li>
+        <li class="breadcrumb-item active">Edit</li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center gap-3">
+      <div class="hero-icon"><i class="bi bi-pencil"></i></div>
+      <div>
+        <h1>Edit Book</h1>
+        <p>Update the details for "<%= book.title %>"</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="form-card">
+
+        <p class="form-section-title"><i class="bi bi-pencil me-1"></i>Edit Information</p>
+
+        <form action="/books/<%= book._id %>?_method=PUT" method="POST" novalidate>
+
+          <div class="mb-3">
+            <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
+            <input type="text" id="title" name="title" class="form-control"
+                   value="<%= book.title %>" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="author">Author <span class="text-danger">*</span></label>
+            <input type="text" id="author" name="author" class="form-control"
+                   value="<%= book.author %>" required />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label" for="genre">Genre</label>
+              <select id="genre" name="genre" class="form-select">
+                <% ['Fiction','Non-Fiction','Science','History','Biography','Fantasy','Mystery','Romance','Thriller','Self-Help','Other'].forEach(g => { %>
+                  <option value="<%= g %>" <%= book.genre === g ? 'selected' : '' %>><%= g %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="publishedYear">Published Year</label>
+              <input type="number" id="publishedYear" name="publishedYear" class="form-control"
+                     value="<%= book.publishedYear %>" min="1000" max="<%= new Date().getFullYear() %>" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="isbn">ISBN</label>
+            <input type="text" id="isbn" name="isbn" class="form-control"
+                   value="<%= book.isbn %>" />
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check2-circle me-2"></i>Update Book
+            </button>
+            <a href="/books/<%= book._id %>" class="btn btn-outline-secondary px-4">Cancel</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

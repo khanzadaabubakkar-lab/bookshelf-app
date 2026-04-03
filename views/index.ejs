@@ -1,0 +1,123 @@
+<%- include('partials/header', { page: 'home' }) %>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3">
+      <div class="hero-icon"><i class="bi bi-book-half"></i></div>
+      <div>
+        <h1>Your Personal Library</h1>
+        <p>Manage, explore, and grow your book collection in one place.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+
+  <!-- Stats -->
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-md-3">
+      <div class="stat-chip d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-books"></i></div>
+        <div>
+          <div class="number"><%= totalBooks %></div>
+          <div class="label">Total Books</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-chip d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-tag"></i></div>
+        <div>
+          <div class="number"><%= totalGenres %></div>
+          <div class="label">Genres</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-chip d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-person"></i></div>
+        <div>
+          <div class="number"><%= totalAuthors %></div>
+          <div class="label">Authors</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-chip d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-calendar3"></i></div>
+        <div>
+          <div class="number"><%= latestYear || '—' %></div>
+          <div class="label">Newest Year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="cta-card mb-5">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h2 class="mb-2">Ready to add a new book?</h2>
+        <p class="mb-0">Keep your collection up to date — every great library starts with one book.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0 d-flex gap-2 justify-content-md-end flex-wrap">
+        <a href="/books/new" class="btn btn-white">
+          <i class="bi bi-plus-circle me-2"></i>Add a Book
+        </a>
+        <a href="/books" class="btn btn-outline-white">
+          <i class="bi bi-collection me-2"></i>Browse All
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Books -->
+  <% if (recentBooks.length > 0) { %>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 style="font-size:1.3rem;margin:0">
+      <i class="bi bi-clock-history me-2" style="color:var(--primary)"></i>Recently Added
+    </h3>
+    <a href="/books" class="btn btn-outline-secondary btn-sm">View All</a>
+  </div>
+  <div class="row g-3">
+    <% recentBooks.forEach(book => { %>
+    <div class="col-sm-6 col-lg-4">
+      <div class="book-card h-100">
+        <div class="card-top d-flex justify-content-between align-items-start gap-2">
+          <h5><%= book.title %></h5>
+          <span class="badge-genre flex-shrink-0"><%= book.genre %></span>
+        </div>
+        <div class="p-3">
+          <p class="mb-1" style="font-size:.85rem;color:var(--muted)">
+            <i class="bi bi-person me-1"></i><%= book.author %>
+          </p>
+          <p class="mb-1" style="font-size:.85rem;color:var(--muted)">
+            <i class="bi bi-calendar3 me-1"></i><%= book.publishedYear %>
+          </p>
+          <p class="mb-3" style="font-size:.8rem;color:var(--muted)">
+            <i class="bi bi-upc me-1"></i><%= book.isbn %>
+          </p>
+          <a href="/books/<%= book._id %>" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-eye me-1"></i>View Details
+          </a>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <div class="empty-icon"><i class="bi bi-book"></i></div>
+    <h4 style="font-size:1.2rem;margin-bottom:.5rem">No books yet</h4>
+    <p style="color:var(--muted);font-size:.9rem">Start building your library by adding your first book.</p>
+    <a href="/books/new" class="btn btn-primary mt-2">
+      <i class="bi bi-plus-circle me-2"></i>Add First Book
+    </a>
+  </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

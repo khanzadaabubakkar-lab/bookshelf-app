@@ -1,0 +1,7 @@
+# MongoDB connection string
+# Replace with your Atlas URI if using cloud MongoDB:
+# MONGO_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/bookshelf
+
+MONGO_URI=mongodb://127.0.0.1:27017/bookshelf
+
+PORT=3000
